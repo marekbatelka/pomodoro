@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple and elegant Pomodoro timer for productivity">
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Pomodoro Timer</h1>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Main Timer Section -->
+        <main class="main">
+            <!-- Session Type Indicator -->
+            <div class="session-type">
+                <button class="session-btn active" data-session="work">Work</button>
+                <button class="session-btn" data-session="shortBreak">Short Break</button>
+                <button class="session-btn" data-session="longBreak">Long Break</button>
+            </div>
+
+            <!-- Pie Chart Timer -->
+            <div class="timer-container">
+                <svg class="pie-chart" viewBox="0 0 200 200" aria-hidden="true">
+                    <!-- Background circle -->
+                    <circle
+                        class="pie-background"
+                        cx="100"
+                        cy="100"
+                        r="90"
+                        fill="none"
+                        stroke-width="20"
+                    />
+                    <!-- Progress circle -->
+                    <circle
+                        class="pie-progress"
+                        cx="100"
+                        cy="100"
+                        r="90"
+                        fill="none"
+                        stroke-width="20"
+                        stroke-dasharray="565.48"
+                        stroke-dashoffset="0"
+                        transform="rotate(-90 100 100)"
+                    />
+                </svg>
+                
+                <!-- Timer Display -->
+                <div class="timer-display">
+                    <div class="time" id="timeDisplay" aria-live="polite">25:00</div>
+                    <div class="session-count">Session <span id="sessionCount">1</span>/4</div>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn">
+                    <span class="btn-text">Start</span>
+                </button>
+                <button class="btn btn-secondary" id="pauseBtn" disabled>
+                    <span class="btn-text">Pause</span>
+                </button>
+                <button class="btn btn-secondary" id="resetBtn">
+                    <span class="btn-text">Reset</span>
+                </button>
+            </div>
+
+            <!-- Settings Button -->
+            <div class="settings-trigger">
+                <button class="btn btn-tertiary" id="settingsBtn">
+                    <span class="btn-text">⚙️ Settings</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Stay focused, take breaks, achieve more 🎯</p>
+        </footer>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Settings</h2>
+                <button class="modal-close" id="closeModal" aria-label="Close settings">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label for="workDuration">
+                        <span class="setting-label">Work Duration</span>
+                        <span class="setting-description">Minutes per work session</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="workDuration" 
+                        min="1" 
+                        max="60" 
+                        value="25"
+                        aria-label="Work duration in minutes"
+                    >
+                </div>
+
+                <div class="setting-group">
+                    <label for="shortBreakDuration">
+                        <span class="setting-label">Short Break</span>
+                        <span class="setting-description">Minutes for short breaks</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="shortBreakDuration" 
+                        min="1" 
+                        max="30" 
+                        value="5"
+                        aria-label="Short break duration in minutes"
+                    >
+                </div>
+
+                <div class="setting-group">
+                    <label for="longBreakDuration">
+                        <span class="setting-label">Long Break</span>
+                        <span class="setting-description">Minutes for long breaks</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="longBreakDuration" 
+                        min="1" 
+                        max="60" 
+                        value="15"
+                        aria-label="Long break duration in minutes"
+                    >
+                </div>
+
+                <div class="setting-group">
+                    <label for="sessionsUntilLongBreak">
+                        <span class="setting-label">Sessions Until Long Break</span>
+                        <span class="setting-description">Work sessions before long break</span>
+                    </label>
+                    <input 
+                        type="number" 
+                        id="sessionsUntilLongBreak" 
+                        min="2" 
+                        max="10" 
+                        value="4"
+                        aria-label="Number of sessions until long break"
+                    >
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelSettings">Cancel</button>
+                <button class="btn btn-primary" id="saveSettings">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
